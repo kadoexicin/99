@@ -1,0 +1,78 @@
+import tkinter as tk
+from tkinter import messagebox
+import random
+import time
+
+# Ana pencere
+root = tk.Tk()
+root.title("Kadoex için Özel Site")
+root.geometry("800x600")
+root.config(bg="black")
+
+# Arka plan renk animasyonu
+colors = ["#0f2027", "#203a43", "#2c5364", "#ff4d4d", "#ffb84d", "#4dff4d"]
+def change_bg():
+    root.config(bg=random.choice(colors))
+    root.after(1000, change_bg)
+change_bg()
+
+# Harf harf yazma mesajları
+messages = [
+    "⚡ BU SİTE EDO (EDİZ) TARAFINDAN KADOEX’E ÖZEL HAZIRLANMIŞTIR ⚡",
+    "🌟 Selam Kadoex Abe İyi Akşamlar 🌟",
+    "Bu senin için kodladığım bir site",
+    "🔥 Abi büyük hayranınım, inşallah 1 milyon olursun 🔥"
+]
+
+msg_labels = []
+y_pos = 10
+for msg in messages:
+    lbl = tk.Label(root, text="", font=("Arial Black", 18), fg="white", bg="black")
+    lbl.place(x=20, y=y_pos)
+    y_pos += 40
+    msg_labels.append(lbl)
+
+def typewriter(msg, lbl, index=0):
+    if index < len(msg):
+        lbl.config(text=lbl.cget("text") + msg[index])
+        root.after(50, typewriter, msg, lbl, index+1)
+
+for i, lbl in enumerate(msg_labels):
+    root.after(i*1500, typewriter, messages[i], lbl)
+
+# Kayan yıldızlar
+stars = []
+for _ in range(50):
+    x = random.randint(0, 780)
+    y = random.randint(0, 580)
+    star = tk.Label(root, text="*", fg="white", bg="black")
+    star.place(x=x, y=y)
+    stars.append(star)
+
+def move_stars():
+    for star in stars:
+        x, y = star.winfo_x(), star.winfo_y()
+        y += 5
+        if y > 600:
+            y = 0
+            x = random.randint(0,780)
+        star.place(x=x, y=y)
+    root.after(100, move_stars)
+move_stars()
+
+# Tic Tac Toe 5x5
+tictac_frame = tk.Frame(root, bg="black")
+tictac_frame.place(x=500, y=50)
+board = [["" for _ in range(5)] for _ in range(5)]
+current_player = "X"
+cells = []
+
+def check_win():
+    global current_player
+    # satırlar
+    for r in range(5):
+        if all(board[r][c] == current_player for c in range(5)):
+            return True
+    # sütunlar
+    for c in range(5):
+        if all(board[r][c] == current_player for r in
